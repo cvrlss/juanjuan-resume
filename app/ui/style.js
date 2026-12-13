@@ -56,16 +56,6 @@ for(const [i,label] of ['布局','字号','字体','配色','间距'].entries())
  },'','bare');
  b.setAttribute('aria-controls','stylePart'+i);
 }
-const fontNames={
- 'Source Han Sans':'思源黑体','Source Han Serif':'思源宋体','Microsoft YaHei':'微软雅黑',
- DengXian:'等线',SimSun:'宋体',SimHei:'黑体',KaiTi:'楷体',FangSong:'仿宋','Noto Sans SC':'Noto Sans 简体中文'
-};
-const resumeFonts=[
- ['heading','中文标题与加粗',['Source Han Sans','Microsoft YaHei','DengXian','Source Han Serif']],
- ['body','中文正文',['Source Han Serif','SimSun','Microsoft YaHei','Source Han Sans','DengXian']],
- ['latin','英文与数字',['TeX Gyre Termes','Times New Roman','Arial','Calibri','Inter']],
- ['contact','联系方式',['Inter','Arial','Calibri','Times New Roman']]
-];
 function drawStyle(){
  const s=doc.style;
  button(panel,'恢复默认',()=>{
@@ -89,22 +79,7 @@ function drawStyle(){
  add(card,'div','sep');
  setting(card,s,'density','整体比例',85,120,.5,'%');
  add(card,'div','small','同级文字共用字号。整体比例会同步缩放字号和间距。');
- card=add(form,'div','card');group(card,'字体选择','edit','teal');
- for(const [key,label,families] of resumeFonts){
-  const box=add(card,'div','field'),caption=add(box,'label','',label);
-  const select=add(box,'select');select.id='font-'+key;caption.htmlFor=select.id;
-  select.setAttribute('aria-label',label);
-  const current=s[key];
-  // An imported choice belongs to this field only. Viewing the menu never rewrites the document.
-  const options=families.filter(f=>fonts.includes(f));
-  if(!options.includes(current))options.unshift(current);
-  for(const family of options){
-   const suffix=!fonts.includes(family)?'（本机缺少）':!families.includes(family)?'（原字体）':family===defaults[key]?'（默认）':'';
-   select.add(new Option((fontNames[family]||family)+suffix,family));
-  }
-  select.value=current;
-  select.onchange=()=>{if(select.value!==s[key])applyEdit(()=>s[key]=select.value,false)};
- }
+ drawFontFields(add(form,'div','card'));
  card=add(form,'div','card');group(card,'全局颜色','color','amber');
  add(card,'p','hint','在学校或公司名称旁点「配色」，可以单独设置该条目。');
  const grid=add(card,'div','colorGrid');
@@ -153,6 +128,7 @@ function* trialStyles(initial){
  }
 }
 async function fitPreview(noBreaks=false){
+ if(!fontsReady())return;
  const m=dialog('试排到 '+doc.style.target+' 页',true),v=version;
  const info=add(m,'p','hint','正在测量当前版面…');
  const before=clone(doc),trial=clone(doc),breaks=collectBreaks(trial);

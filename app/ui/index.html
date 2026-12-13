@@ -53,10 +53,11 @@
     <button id="prev" title="上一页" data-icon="left" disabled></button><button id="count" title="查看所有页面" aria-haspopup="dialog">– / –</button><button id="next" title="下一页" data-icon="right" disabled></button>
    </div>
    <div class="buttons zoomSet">
-    <button id="less" title="缩小" data-icon="minus"></button><button id="zoom" title="适应宽度">100%</button><button id="more" title="放大" data-icon="plus"></button>
+    <button id="less" title="缩小" data-icon="minus"></button><button id="zoom" title="恢复默认缩放（100%，宽度不足时自动缩小）">100%</button><button id="more" title="放大" data-icon="plus"></button>
     <i></i><button id="fit" title="适应整页" data-icon="fit"></button><button id="full" title="全屏预览，Esc 退出" data-icon="full"></button>
    </div>
   </div>
+  <div id="fontNotice" class="notice" role="status" hidden><span id="fontNoticeText"></span><button class="link" id="fixFonts">选择字体</button></div>
   <div id="error" role="alert" hidden></div>
   <div id="paper" tabindex="0" aria-label="点击预览中的文字，即可编辑"></div>
  </section>
@@ -64,5 +65,5 @@
 <div id="toast" role="status" hidden></div>
 <dialog id="modal"></dialog><div id="menu" hidden></div>
 <script src="core.js"></script><script src="preview.js"></script><script src="edit.js"></script><script src="rich.js"></script>
-<script src="style.js"></script><script src="surface.js"></script><script src="app.js"></script>
+<script src="style.js"></script><script src="surface.js"></script><script src="fonts.js"></script><script src="app.js"></script>
 </body></html>

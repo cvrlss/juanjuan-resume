@@ -1,0 +1,28 @@
+[package]
+name = "resume-engine"
+version = "1.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+comemo = "0.5"
+flate2 = "1"
+regex = "1"
+roxmltree = "0.21"
+serde_json = "1"
+sha2 = "0.10"
+typst = "=0.15.1"
+typst-kit = { version = "=0.15.1", default-features = false, features = ["scan-fonts"] }
+typst-layout = "=0.15.1"
+typst-pdf = "=0.15.1"
+typst-render = "=0.15.1"
+typst-svg = "=0.15.1"
+uuid = { version = "1", features = ["v4", "v5"] }
+
+[profile.release]
+opt-level = "s"
+strip = "symbols"
+lto = "thin"
+codegen-units = 8

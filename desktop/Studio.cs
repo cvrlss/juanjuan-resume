@@ -14,8 +14,9 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly: System.Reflection.AssemblyTitle("卷卷简历")]
 [assembly: System.Reflection.AssemblyProduct("卷卷简历")]
-[assembly: System.Reflection.AssemblyVersion("2.4.2.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.4.2.0")]
+[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0")]
 
 class Studio:Form {
     static readonly string Root=AppDomain.CurrentDomain.BaseDirectory;
@@ -37,7 +38,7 @@ class Studio:Form {
         }
     }
     Studio(){
-        Text="卷卷简历  ·  2.4.2";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        Text="卷卷简历  ·  1.0";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         AutoScaleMode=AutoScaleMode.Dpi;StartPosition=FormStartPosition.CenterScreen;Size=new Size(1440,960);
         MinimumSize=new Size(850,590);WindowState=FormWindowState.Maximized;
         Controls.Add(view);
@@ -86,7 +87,7 @@ class Studio:Form {
         try{
             if(worker==null||worker.HasExited){
                 StopEngine();
-                var start=new ProcessStartInfo(Path.Combine(Root,"engine","python.exe"),"-B -X utf8 -u render.py \""+Store+"\""){
+                var start=new ProcessStartInfo(Path.Combine(Root,"resume-engine.exe"),"\""+Store+"\""){
                     WorkingDirectory=Root,UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,StandardOutputEncoding=Utf
                 };
                 worker=Process.Start(start);
@@ -120,6 +121,18 @@ class Studio:Form {
                     allowClose=true;
                     BeginInvoke((Action)Close);
                 }
+                return;
+            }
+            if(cmd=="getFont"){
+                var family=(string)req["family"];
+                var progress=new Progress<int>(n=>Notify(new{fontProgress=family,percent=n}));
+                await FontDownloads.Install(Root,Store,family,progress);
+                Notify(new{id,result=new{ok=true}});
+                return;
+            }
+            if(cmd=="systemFonts"){
+                Process.Start(new ProcessStartInfo("ms-settings:fonts"){UseShellExecute=true});
+                Notify(new{id,result=new{ok=true}});
                 return;
             }
             if(cmd=="open"){

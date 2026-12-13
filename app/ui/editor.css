@@ -278,3 +278,35 @@ input[type=color]:hover,.swatch:hover input[type=color]{outline:2px solid var(--
 #editor[data-section=style] .card h2{transition:color .18s}
 .logo+.row{margin-top:10px}
 @container(max-width:336px){#styleLinks{padding-inline:6px;gap:1px;min-height:36px}#styleLinks button{padding:2px;font-size:var(--tiny);min-height:28px}}
+
+/* Four curated family selectors share one viewport-aware popover. */
+.fontRefresh{margin-left:auto;font-size:var(--sm);font-weight:500}
+.fontTrigger{width:100%;padding:9px 12px;gap:9px;min-height:41px;justify-content:flex-start;background:var(--ui);border-color:var(--border);font-weight:500}
+.fontTrigger[aria-expanded=true]{box-shadow:0 0 0 3px var(--pale);border-color:var(--bright);background:var(--surface)}
+.fontTrigger .fontValue,.fontOption .fontLabel{text-align:left;min-width:0;flex:1}
+.fontTrigger>svg{width:16px;height:16px;color:var(--dim);transition:transform .15s}
+.fontTrigger[aria-expanded=true]>svg{transform:rotate(180deg)}
+.fontBadge,.fontState{display:inline-flex;align-items:center;gap:4px;font-size:var(--tiny);font-weight:550;color:var(--dim)}
+.fontBadge{background:var(--surface);padding:2px 8px;border:1px solid var(--border);border-radius:7px}
+.fontTrigger.unavailable{border-color:color-mix(in srgb,var(--amber) 52%,var(--border))}
+.fontTrigger.unavailable .fontBadge{color:var(--amber)}
+.flyout.fontMenu{padding:7px 8px 9px;border-radius:14px;scrollbar-gutter:auto}
+.fontMenu>.topline{margin:1px 8px 4px;min-height:25px}
+.fontMenu h2{font-size:var(--sm);font-weight:550;color:var(--soft)}
+.fontMenu>.topline .bare{min-height:26px;padding:4px}
+.fontMenu>.topline svg{width:15px;height:15px}
+.fontMenu .fontOption{width:100%;gap:8px;padding:8px 10px;min-height:39px;border-radius:9px;font-weight:500;color:var(--ink);justify-content:flex-start}
+.fontMenu .fontOption[aria-pressed=true]{background:var(--pale);color:var(--blue);box-shadow:none}
+.fontOption[aria-pressed=true] .fontState{color:var(--blue)}
+.fontTick,.fontTick svg{width:15px;height:15px;display:block}
+.fontOption:not([aria-pressed=true]) .fontTick{visibility:hidden}
+.fontOption.get .fontState{border-radius:7px;padding:3px 8px;background:var(--pale);color:var(--blue)}
+.fontOption.get[aria-pressed=true] .fontState{background:var(--surface)}
+.fontState svg{width:14px;height:14px}
+.fontOption.get.retry .fontState{color:var(--danger)}
+.fontOption.get.loading{opacity:1;cursor:progress;background:linear-gradient(to right,var(--pale) var(--progress),var(--ui) var(--progress))}
+.fontSize{color:var(--dim);font-size:var(--tiny);font-weight:450}
+#fontNotice{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 12px;margin:0 21px 6px;flex-shrink:0}
+#fontNoticeText{overflow-wrap:anywhere}
+#fixFonts{font-size:var(--sm);font-weight:600}
+@media (max-width:1050px){.fontSize{display:none}.fontOption.get .fontState{padding:3px 6px}}

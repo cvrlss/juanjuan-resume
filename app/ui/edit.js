@@ -17,6 +17,8 @@ function switchTab(id){
  if(tab!==id){storeView();tab=id;lastGroup='';drawEditor()}
 }
 function drawEditor(){
+ if(flyButton&&flyout.classList.contains("fontMenu"))dismissFlyout();
+ showFontWarning();
  fields.clear();highlight('');form.replaceChildren();panel.replaceChildren();
  const sec=doc.sections.find(s=>s.id===tab);
  if(!sec&&tab!=='style')tab='profile';

@@ -2,6 +2,7 @@
 /.cache/
 /dist/
 /build/
+/engine/target/
 __pycache__/
 *.py[cod]
 *.exe

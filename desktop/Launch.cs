@@ -7,8 +7,9 @@ using System.Windows.Forms;
 using System.Threading;
 [assembly: System.Reflection.AssemblyTitle("卷卷简历")]
 [assembly: System.Reflection.AssemblyProduct("卷卷简历")]
-[assembly: System.Reflection.AssemblyVersion("2.4.2.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.4.2.0")]
+[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0")]
 
 class Launch {
     [STAThread] static void Main(){

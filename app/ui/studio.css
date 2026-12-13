@@ -1,5 +1,5 @@
 /* Window colors and controls are isolated from the document SVG. */
-@font-face{font-family:InterUI;src:url(../fonts/Inter/InterVariable.ttf) format("truetype");font-weight:100 900;font-display:swap;unicode-range:U+0020-007E,U+00A0-017F,U+2000-2027}
+@font-face{font-family:InterUI;src:local("Inter"),local("Segoe UI Variable Text");font-weight:100 900;font-display:swap;unicode-range:U+0020-007E,U+00A0-017F,U+2000-2027}
 :root, [data-theme]{
  --ink:#172645;--title:#10203e;--body:#293957;--dim:#66748c;--soft:#536785;--icon:#516687;--faint:#8797b0;
  --surface:#fff;--white:#fff;--ui:#f5f8fd;--raised:#fff;--border:#e4eaf3;--line:#dce4f1;

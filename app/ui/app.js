@@ -3,7 +3,7 @@ const lib=$('library');
 function showEditor(value){
  shelfVersion++;version++;clearPages();doc=value;lastOpen=value.id;tab='profile';viewMemory.clear();
  historyBack=[];historyForward=[];lastGroup='';dirty=checkpoint=false;updateUndo();
- mode='width';status('已自动保存');$('title').textContent=doc.title;
+ status('已自动保存');$('title').textContent=doc.title;
  lib.replaceChildren();setEditorVisibility(true);
  if(localStorage.width)setWidth(+localStorage.width);
  drawEditor();scheduleRender(0);
@@ -27,7 +27,7 @@ async function importDoc(){
  await openDoc('import',{state});
 }
 async function saveAs(pdf=false){
- if(!doc||switching)return;
+ if(!doc||switching||pdf&&!fontsReady())return;
  const el=$(pdf?'export':'save');if(el.disabled)return;
  el.disabled=true;
  try{
@@ -227,7 +227,7 @@ document.addEventListener('keydown',e=>{
 });
 async function start(){
  document.body.classList.toggle('fold',localStorage.getItem('fold')==='1');
- const [state,f]=await Promise.all([call('init'),call('fonts')]);defaults=state.defaultStyle;fonts=f.fonts;
+ const [state,f]=await Promise.all([call('init'),call('fonts')]);defaults=state.defaultStyle;setFontCatalog(f);
  if(state.doc)showEditor(state.doc);else showShelf(state.records);
  if(localStorage.width)setWidth(+localStorage.width);
  if(state.warnings.length){

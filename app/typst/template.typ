@@ -8,7 +8,7 @@
 #let resume(d, s) = {
   let u = s.density * 1pt
   let body-font = (s.latin, s.body, "Source Han Serif")
-  let bold-font = (s.latin, s.heading, "Source Han Sans")
+  let bold-font = (s.latin, s.heading, "Source Han Serif")
   let ink = rgb(s.ink)
   let blue = rgb(s.accent)
   let headline = rgb(s.headingColor)
@@ -129,7 +129,7 @@
       #if p.subtitle!="" {v(4*u);mark("profile.subtitle",p.subtitle)}
       #if p.contacts.len()>0 {
         v(4*u)
-        text(font:(s.contact,"Source Han Sans"),weight:500,fill:blue)[
+        text(font:(s.contact,s.heading,"Source Han Serif"),weight:500,fill:blue)[
           #for (i,m) in p.contacts.enumerate() {
             if i>0 {h(1.467em)}
             let contact=mark("profile."+m.key,[

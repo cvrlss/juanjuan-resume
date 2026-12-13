@@ -1,6 +1,7 @@
 const paper=$('paper');
+const a4Width=794,a4Height=1123; // A4 at 96 CSS pixels per inch
 let structuralChange=0,pageTarget=null;
-let focused='',pageNo=0,scale=1,mode='width',latest=null,renderTimer,rendering=false,renderAgain=false,urls=[],previewVersion=-1;
+let focused='',pageNo=0,scale=1,mode='auto',latest=null,renderTimer,rendering=false,renderAgain=false,urls=[],previewVersion=-1;
 function release(arr){for(const url of arr)URL.revokeObjectURL(url)}
 function inflate(b64){
  const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(b64):Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
@@ -29,6 +30,7 @@ function clearPages(){
  structuralChange++;
  clearTimeout(renderTimer);renderTimer=null;release(urls);urls=[];latest=null;previewVersion=-1;focused='';pageNo=0;pageTarget=null;
  paper.replaceChildren();error('');paper.classList.remove('stale');
+ mode='auto';scale=1;updateZoomControls();
  $('count').textContent='– / –';$('count').disabled=true;$('renderStatus').textContent='正在排版';
  $('audit').classList.remove('warn');$('audit').querySelector('svg').outerHTML=icon('check');
  $('prev').disabled=$('next').disabled=true;
@@ -63,7 +65,7 @@ async function render(){
   }
   while(paper.children.length>nodes.length)paper.lastElementChild.remove();
   release(urls.filter((url,i)=>url!==next[i]));urls=next;created.length=0;
-  latest=result;previewVersion=v;paper.classList.remove('stale');error('');
+  latest=result;previewVersion=v;paper.classList.remove('stale');error('');showFontWarning();
   layoutPages(false);paper.scrollTop=top;paper.scrollLeft=left;
   const audit=$('audit'),n=result.issues.length;
   if(audit.classList.contains('warn')!==!!n)audit.querySelector('svg').outerHTML=icon(n?'warn':'check');
@@ -87,14 +89,20 @@ function layoutPages(keep=true){
  const cs=getComputedStyle(paper);
  const width=paper.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
  const h=paper.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
- if(mode==='width')scale=width/794;
- if(mode==='page')scale=Math.min(width/794,h/1123);
- for(const page of paper.children)page.style.width=794*scale+'px';
+ const fitWidth=width/a4Width;
+ // Only an explicit fit-to-width or manual zoom should enlarge the page on a wide screen.
+ if(mode==='auto')scale=Math.min(1,fitWidth);
+ else if(mode==='width')scale=fitWidth;
+ else if(mode==='page')scale=Math.min(fitWidth,h/a4Height);
+ for(const page of paper.children)page.style.width=a4Width*scale+'px';
+ updateZoomControls();
+ if(keep&&old)paper.scrollTop=paper.scrollTop*(paper.firstElementChild.offsetHeight+22)/old;
+ countPages();
+}
+function updateZoomControls(){
  $('zoom').textContent=Math.round(scale*100)+'%';
  $('fit').setAttribute('aria-pressed',String(mode==='page'));$('fit').title=mode==='page'?'适应宽度':'适应整页';
  $('fit').setAttribute('aria-label',$('fit').title);
- if(keep&&old)paper.scrollTop=paper.scrollTop*(paper.firstElementChild.offsetHeight+22)/old;
- countPages();
 }
 new ResizeObserver(()=>requestAnimationFrame(()=>layoutPages())).observe(paper);
 function countPages(){
@@ -122,7 +130,7 @@ function goPage(index){
 }
 $('prev').onclick=()=>goPage(pageNo-1);$('next').onclick=()=>goPage(pageNo+1);
 function zoom(m,delta=0){mode=m;scale=Math.min(2.4,Math.max(.3,scale+delta));layoutPages()}
-$('zoom').onclick=()=>zoom('width');$('fit').onclick=()=>zoom(mode==='page'?'width':'page');
+$('zoom').onclick=()=>zoom('auto');$('fit').onclick=()=>zoom(mode==='page'?'width':'page');
 $('more').onclick=()=>zoom('manual',.1);$('less').onclick=()=>zoom('manual',-.1);
 paper.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom('manual',e.deltaY<0?.1:-.1)}},{passive:false});
 function full(toggle){
