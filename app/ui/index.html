@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="sky">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';img-src data: blob: 'self';style-src 'self' 'unsafe-inline';connect-src 'none';object-src 'none';base-uri 'none'">
+<title>卷卷简历</title>
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="editor.css"><link rel="stylesheet" href="library.css">
+</head>
+<body>
+<header>
+ <button class="brand bare" id="home" title="返回简历库"><img src="mark.svg" alt=""><span>卷卷简历</span></button>
+ <div id="docbar" hidden>
+  <button class="bare" id="docMenu" title="简历菜单" aria-haspopup="menu"><span data-icon="file"></span><b id="title"></b><span data-icon="down"></span></button>
+  <span id="status" role="status"></span>
+ </div>
+ <div class="actions">
+  <div id="editTools" hidden>
+   <div class="undoPair"><button class="bare" id="undo" title="撤销 Ctrl+Z" data-icon="undo"></button><button class="bare" id="redo" title="重做 Ctrl+Y" data-icon="redo"></button></div>
+   <button class="bare" id="history" title="历史版本" data-icon="clock"></button>
+  </div>
+  <button id="appearance" class="bare" title="外观设置" aria-haspopup="dialog" data-icon="palette"><span>外观</span></button>
+  <i></i>
+  <div id="docActions" hidden><button id="save" data-icon="save">保存工程</button><button id="export" class="primary" data-icon="download">导出 PDF</button></div>
+  <div id="homebar"><button id="import" data-icon="folder">导入工程</button><button id="create" class="primary" data-icon="plus">新建简历</button></div>
+ </div>
+</header>
+<section id="library"></section>
+<main hidden id="work">
+ <aside>
+  <div class="navtop"><span>简历目录</span><button id="collapse" class="bare" data-icon="sidebar" title="收起或展开导航栏"></button></div>
+  <nav id="nav" aria-label="简历目录"></nav>
+  <div class="foot">
+   <button id="style" title="排版样式" class="styleLink">
+    <span class="swatchArt" aria-hidden="true"><span></span><span></span><span>Aa</span></span>
+    <span class="styleText"><b>排版样式</b><span>字体、颜色与间距</span></span><span data-icon="style"></span><span data-icon="right"></span>
+   </button>
+   <button class="bare" id="manage" data-icon="library" title="我的简历"><span>我的简历</span></button>
+   <button class="bare" id="shortcuts" data-icon="keyboard" title="快捷键"><span>快捷键</span><kbd>?</kbd></button>
+  </div>
+ </aside>
+ <section id="editor">
+  <div class="panel"><span id="chapterIcon"></span><h1 id="heading"></h1><div id="panelActions" class="flex"></div></div>
+  <div id="formatBar" role="toolbar" aria-label="文字格式" hidden></div>
+  <div id="styleLinks" role="navigation" aria-label="排版设置分组" hidden></div>
+  <div id="form"></div>
+ </section>
+ <div id="handle" role="separator" aria-label="调整编辑区宽度" aria-orientation="vertical" tabindex="0" title="拖动调整宽度，双击还原"></div>
+ <section class="preview" aria-label="简历预览">
+  <div class="previewBar">
+   <button id="audit" class="bare" title="查看排版检查" data-icon="check"><span id="renderStatus">实时预览</span></button>
+   <span class="sheetSize">A4</span>
+   <div class="buttons pager">
+    <button id="prev" title="上一页" data-icon="left" disabled></button><button id="count" title="查看所有页面" aria-haspopup="dialog">– / –</button><button id="next" title="下一页" data-icon="right" disabled></button>
+   </div>
+   <div class="buttons zoomSet">
+    <button id="less" title="缩小" data-icon="minus"></button><button id="zoom" title="适应宽度">100%</button><button id="more" title="放大" data-icon="plus"></button>
+    <i></i><button id="fit" title="适应整页" data-icon="fit"></button><button id="full" title="全屏预览，Esc 退出" data-icon="full"></button>
+   </div>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div id="paper" tabindex="0" aria-label="点击预览中的文字，即可编辑"></div>
+ </section>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="modal"></dialog><div id="menu" hidden></div>
+<script src="core.js"></script><script src="preview.js"></script><script src="edit.js"></script><script src="rich.js"></script>
+<script src="style.js"></script><script src="surface.js"></script><script src="app.js"></script>
+</body></html>
